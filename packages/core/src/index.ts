@@ -2,7 +2,7 @@ export * from "./types/core";
 export * from "./core/create-tree";
 
 export * from "./features/tree/types";
-export { MainFeatureDef, InstanceBuilder } from "./features/main/types";
+export type { MainFeatureDef, InstanceBuilder } from "./features/main/types";
 export * from "./features/drag-and-drop/types";
 export * from "./features/keyboard-drag-and-drop/types";
 export * from "./features/selection/types";

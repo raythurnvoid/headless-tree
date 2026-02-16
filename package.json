@@ -1,14 +1,6 @@
 {
   "name": "root",
   "private": true,
-  "workspaces": [
-    "packages/*",
-    "examples/basic",
-    "examples/comprehensive",
-    "examples/nextjs",
-    "examples/react-compiler",
-    "examples/nextjs-react-compiler"
-  ],
   "scripts": {
     "lint": "eslint . --fix",
     "lint:test": "eslint .",
