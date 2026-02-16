@@ -188,6 +188,10 @@ export const dragAndDropFeature: FeatureImplementation = {
         const dataRef = tree.getDataRef<DndDataRef>();
         const placement = getTargetPlacement(e, item, tree, true);
         const nextDragCode = getDragCode(item, placement);
+        const now = Date.now();
+
+        // Keep drag-leave timeout guard fresh even when dragCode stays the same.
+        dataRef.current.lastDragEnter = now;
 
         if (nextDragCode === dataRef.current.lastDragCode) {
           if (dataRef.current.lastAllowDrop) {
@@ -196,7 +200,6 @@ export const dragAndDropFeature: FeatureImplementation = {
           return;
         }
         dataRef.current.lastDragCode = nextDragCode;
-        dataRef.current.lastDragEnter = Date.now();
 
         handleAutoOpenFolder(dataRef, tree, item, placement);
 
