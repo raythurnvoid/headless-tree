@@ -683,7 +683,21 @@ describe("core-feature/drag-and-drop", () => {
         expect(setDndState).not.toBeCalled();
       });
 
-      it.todo("cancels drag");
+      it("cancels drag", async () => {
+        const event = TestTree.dragEvent();
+        event.dataTransfer.dropEffect = "none";
+
+        tree.do.startDrag("x111");
+        tree.do.dragOver("x21");
+        tree.do.dragLeave("x21");
+        tree.do.dragEnd("x111", event);
+        await tree.do.awaitNextTick();
+
+        expect(tree.instance.getState().dnd).toBe(null);
+        expect(() => {
+          tree.do.hotkey("focusNextItem");
+        }).not.toThrow();
+      });
 
       it("drags all selected if drag is started within selection", () => {
         tree.do.ctrlSelectItem("x111");

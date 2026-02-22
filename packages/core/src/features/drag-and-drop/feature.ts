@@ -235,6 +235,13 @@ export const dragAndDropFeature: FeatureImplementation = {
         setTimeout(() => {
           const dataRef = tree.getDataRef<DndDataRef>();
           if ((dataRef.current.lastDragEnter ?? 0) + 100 >= Date.now()) return;
+
+          const draggedItems = tree.getState().dnd?.draggedItems;
+          if (!draggedItems || draggedItems.length === 0) {
+            tree.applySubStateUpdate("dnd", null);
+            return;
+          }
+
           dataRef.current.lastDragCode = "no-drag";
           tree.applySubStateUpdate("dnd", (state) => ({
             ...state,
@@ -258,6 +265,7 @@ export const dragAndDropFeature: FeatureImplementation = {
         });
 
         if (!isValidDrop) {
+          tree.applySubStateUpdate("dnd", null);
           return;
         }
 
