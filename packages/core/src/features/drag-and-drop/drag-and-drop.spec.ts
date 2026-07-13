@@ -595,6 +595,20 @@ describe("core-feature/drag-and-drop", () => {
         });
       });
 
+      it("redirects to an ancestor of the dragged items when hovering a non-droppable item", async () => {
+        const testTree = await tree
+          .with({ canReorder: false })
+          .createTestCaseTree();
+        testTree
+          .mockedHandler("canDrop")
+          .mockImplementation((_items, target) => target.item.getId() !== "x2");
+        testTree.do.startDrag("x111");
+        testTree.do.dragOverAndDrop("x2");
+        testTree.expect.dropped(["x111"], {
+          item: tree.item("x"),
+        });
+      });
+
       it("doesnt redirect to parent folder with inbetween dropping", async () => {
         const testTree = await tree
           .with({ canReorder: true })

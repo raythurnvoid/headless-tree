@@ -226,8 +226,12 @@ export const getDragTarget = (
     canBecomeSibling &&
     placement.type !== PlacementType.MakeChild
   ) {
-    if (draggedItems?.some((item) => item.isDescendentOf(parent.getId()))) {
-      // dropping on itself should be illegal, return item, canDrop will then return false
+    if (
+      draggedItems?.every(
+        (draggedItem) => draggedItem.getParent()?.getId() === parent.getId(),
+      )
+    ) {
+      // dropping into the parent the items are already in is a noop, return item, canDrop will then return false
       return itemTarget;
     }
     return parentTarget;
